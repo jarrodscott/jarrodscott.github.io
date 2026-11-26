@@ -3,6 +3,7 @@ title: "Disclaimer"
 menu: "footer"
 lastmod: 2026-08-31
 weight: 40
+showTableofContents: false
 ---
 
 {{< modified-date >}}

@@ -13,7 +13,4 @@ show_headlineB: false
 {{< cta url="contact-form/" label="Contact Me" style="outline" >}}
 
 
-
-
-
-Welcome. Currently an attempt to encapsulate the work I have done as a research scientist. I am available for **collaborations** and/or **freelance work**. Check out my research page for more detailed information. 
+Welcome. This website is a work in progress and currently my attempt to encapsulate the work I have done as a research scientist. I am available for **hire**, **collaboration**, and **freelance/contract work**. Check out my research page for more detailed information. 
