@@ -10,7 +10,7 @@
     <h1 class="text-4xl font-extrabold tracking-tight text-neutral-900 dark:text-neutral-100 !m-0">
       {{ .Title }}
     </h1>
-      {{ with .Params.description | markdownify }}
+      {{ with .Description | markdownify }}
       <div class="prose dark:prose-invert prose-neutral max-w-none text-lg mt-6">
         <p>{{ . }}</p>
       </div>
