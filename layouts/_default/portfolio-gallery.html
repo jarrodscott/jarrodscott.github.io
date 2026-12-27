@@ -52,8 +52,8 @@
   
   {{ if .Params.data_target }}
     {{ $dataKey := .Params.data_target }}
-    {{ if isset site.Data $dataKey }}
-      {{ $items = (index site.Data $dataKey).cards }}
+    {{ if isset hugo.Data $dataKey }}
+      {{ $items = (index hugo.Data $dataKey).cards }}
       {{ $isDataDriven = true }}
     {{ end }}
   {{ else }}

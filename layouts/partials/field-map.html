@@ -2,7 +2,7 @@
 {{- $page := .page }}
 {{- $showGrid := .show_grid }}
 
-{{ with (index site.Data (or $page.Params.map_target "coordinates")) }}
+{{ with (index hugo.Data (or $page.Params.map_target "coordinates")) }}
   
   <div class="w-full max-w-6xl mx-auto flex flex-col gap-6 my-8 not-prose items-stretch">
     <!-- Top Section: Site Information Cards Grid (Equal Heights Enabled) -->

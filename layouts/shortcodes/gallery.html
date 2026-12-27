@@ -9,11 +9,11 @@
     {{- if $dataKey -}}
       <!-- Look up the data file safely -->
       {{- $items := "" -}}
-      {{- if index site.Data $dataKey -}}
-        {{- $items = index site.Data $dataKey -}}
+      {{- if index hugo.Data $dataKey -}}
+        {{- $items = index hugo.Data $dataKey -}}
       {{- else -}}
         {{- $parts := split $dataKey "." -}}
-        {{- $current := site.Data -}}
+        {{- $current := hugo.Data -}}
         {{- range $parts -}}
           {{- if $current -}}
             {{- $current = index $current . -}}
