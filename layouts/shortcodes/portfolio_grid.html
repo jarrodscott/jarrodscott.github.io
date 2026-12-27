@@ -1,5 +1,5 @@
 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 writeups-container">
-  {{ range .Site.Data.portfolio.projects }}
+  {{ range hugo.Data.portfolio.projects }}
   <div class="border border-neutral-200 dark:border-neutral-700 rounded-xl p-6 bg-background dark:bg-neutral-800 shadow-sm flex flex-col justify-between">
     <div>
       <h3 class="text-xl font-bold mb-2 mt-2">{{ .title }}</h3>

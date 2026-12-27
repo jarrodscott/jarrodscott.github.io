@@ -1,5 +1,5 @@
 {{ define "main" }}
-{{- $author := .Site.Data.author -}}
+{{- $author := hugo.Data.author -}}
 {{ $aboutCSS := resources.Get "css/about-block-layout.css" | resources.Minify | resources.Fingerprint }}
 <link rel="stylesheet" href="{{ $aboutCSS.RelPermalink }}" integrity="{{ $aboutCSS.Data.Integrity }}">
 

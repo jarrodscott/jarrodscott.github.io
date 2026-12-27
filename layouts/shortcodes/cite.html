@@ -10,9 +10,9 @@
 
 {{- range $key := $keys -}}
     {{- /* Check BOTH 'references' and 'reference' just in case */ -}}
-    {{- $dataSource := $.Site.Data.references -}}
+    {{- $dataSource := hugo.Data.references -}}
     {{- if not $dataSource -}}
-        {{- $dataSource = $.Site.Data.reference -}}
+        {{- $dataSource = hugo.Data.reference -}}
     {{- end -}}
 
     {{- $entry := index (where $dataSource "id" $key) 0 -}}
