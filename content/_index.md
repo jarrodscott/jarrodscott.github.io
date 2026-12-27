@@ -13,4 +13,6 @@ show_headlineB: false
 {{< cta url="contact-form/" label="Contact Me" style="outline" >}}
 
 
-Welcome. This website is a work in progress and currently my attempt to encapsulate the work I have done as a research scientist. I am available for **hire**, **collaboration**, and **freelance/contract work**. Check out my research page for more detailed information. 
+Welcome. This website is new and a work in progress. Currently it mainly contains the work I have done as a research scientist-basically something between a CV and an autobiography. I tried to expand and provide more details than a traditional CV. 
+
+I am available for **hire**, **collaboration**, and **freelance/contract work**. Check out my research page for more detailed information. 

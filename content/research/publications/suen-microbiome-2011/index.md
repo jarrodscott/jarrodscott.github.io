@@ -1,5 +1,5 @@
 ---
-title: The Microbiome of Leaf-Cutter Ant Fungus Gardens
+title: The Microbiome of Leaf-Cutter Ant Fungus Gardens.
 
 # Authors
 # A YAML list of author names

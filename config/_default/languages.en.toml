@@ -22,7 +22,7 @@ title = ""
   #headline = "Field biologist, systems ecologist, data scientist, interdisciplinary researcher."
   #bio = "My approach to biological questions is interdisciplinary & systems oriented. I combine field ecology, molecular & computational methods, ecological statistics, & advanced visualization to investigate how organisms coalesce into communities & how complex community interactions shape the structure & function of systems."
 #  links = [
-#    { google-scholar = "https://scholar.google.com/citations?hl=en&user=5qejxxIAAAAJ" },
+#    { google-scholar = "https://scholar.google.com/citations?user=5qejxxIAAAAJ" },
 #    { github = "https://github.com/jarrodscott" },
 #    { orcid = "https://orcid.org/0000-0001-9863-1318" },
 #    { researchgate = "https://www.researchgate.net/profile/Jarrod-Scott-3" }

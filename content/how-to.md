@@ -492,3 +492,53 @@ git push origin main
 Once pushed, go to the Actions tab on your GitHub repository page. You will see a green or yellow circle indicating that your website is building in the cloud. When it finishes (usually taking less than a minute), GitHub will provide the live link to your website right there!
 
 
+
+## Zendo DOI for GitHu repo
+
+
+## Github Dual License
+
+You can connect your GitHub organization to Zenodo in four quick steps by granting organization access during sign-in and flipping a toggle switch for each repo.
+Once linked, Zenodo won't mint a DOI right away—it waits until you publish a formal Release on GitHub, which acts as the trigger to archive that exact snapshot and generate your DOI.
+
+Step 1: Connect Zenodo and Grant Organization Access
+
+1. Go to Zenodo and click Log in (or Sign up if you don't have an account yet) in the top right, then select Log in with GitHub.
+2. On the GitHub authorization screen, look for Organization access near the bottom.
+3. Click Grant next to your Organization X (if you don't see a Grant button, you may need an organization owner to approve third-party OAuth apps in the org's settings).
+4. Click Authorize zenodo.
+
+Step 2: Enable Your Repositories in Zenodo
+
+1. Once logged into Zenodo, click your email/profile dropdown in the top right and select GitHub.
+2. You will see a list of your personal and organization repositories (if Organization X's repos don't show up immediately, click the Sync now button in the top right).
+3. Flip the switch from OFF to ON next to each of the 5 repositories you want DOIs for. (Note: The repo must be Public for Zenodo to archive it).
+
+Step 3: Publish a GitHub Release to Mint the DOI
+
+Zenodo only creates a DOI when a new release is published:
+1. Go to one of your enabled repositories on GitHub.
+2. On the right-hand sidebar, click Releases, then click Create a new release.
+3. Click Choose a tag, type a version number like v1.0.0, and click Create new tag: v1.0.0 on publish.
+4. Give the release a title (e.g., v1.0.0 - Publication Release) and click Publish release.
+
+Step 4: Grab Your DOI Badge and Link
+
+1. Go back to your GitHub page inside Zenodo (zenodo.org/account/settings/github/).
+2. Within a few seconds to a minute, a blue DOI badge (e.g., DOI 10.5281/zenodo.xxxxxxx) will appear next to your repository name.
+3. Click that badge to copy the Markdown link—you can paste this badge at the top of your README.md and put the DOI URL into the How to Cite section we just added.
+(Tip: Every time you publish a new release later, Zenodo will mint a version-specific DOI while also maintaining a single "Concept DOI" that always points to your latest version.)
+Would you like to know how to add a .zenodo.json file so Zenodo automatically pulls your exact co-authors, ORCIDs, and publication links instead of just your GitHub username?
+
+
+## License
+
+This repository uses a dual-licensing model to cover both software/code and instructional/visual materials:
+
+* **Code and Pipelines:** All R scripts, R Markdown source code, and executable bioinformatics pipelines are licensed under the [MIT License](LICENSE). You are free to use, modify, and distribute the code, provided you include the original copyright notice.
+* **Text, Visuals, and Presentations:** All written instructional content, diagrams, visuals, slide decks, and rendered HTML web pages are licensed under the [Creative Commons Attribution 4.0 International License (CC BY 4.0)](https://creativecommons.org). You are free to share and adapt this material for any purpose, provided you give appropriate credit.
+
+### How to Cite
+If you use these workflows, code, or visuals in your research or teaching, please cite the associated publication and/or this repository:
+
+> **[Your Last Name, Initials.]** ([Year]). *[Repository or Workflow Title]* (Version [X.X]). GitHub/Zenodo. [DOI Link]
