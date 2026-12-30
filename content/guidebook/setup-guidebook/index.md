@@ -10,7 +10,9 @@ series_order: 1
 
 
 {{< alert >}}
-For the purposes of this tutorial, the dummy user name is **`username`** and the dummy project name is **`sandbox`**. **Be sure to modify the code below to reflect your user name & the name of your project**
+For the purposes of this tutorial, the dummy **user/orgaization** name is **`username`** and the **dummy project** name is **`sandbox`**. 
+
+Be sure to modify the code below to reflect your user/orgaization name & the name of your project!
 {{< /alert >}}
 
 
@@ -77,6 +79,10 @@ install.packages("renv")
 4.  Click **Create repository**.
 5. Copy the repository URL (e.g., `https://github.com/username/sandbox.git`) or click the `< > Code` dropdown and copy the URL. 
 
+{{< alert >}}
+Remember to swap in your  **user/orgaization** name where the project is hosted & the correct **repo name**. 
+{{< /alert >}}
+
 Then clone it to your local machine via your terminal:
 
 ```bash
@@ -84,6 +90,8 @@ Then clone it to your local machine via your terminal:
 git clone https://github.com/username/sandbox.git
 cd sandbox
 ```
+
+
 
 ---
 
@@ -317,6 +325,10 @@ The `_quarto.yml` file controls your website's navigation bar, theme, and code e
 
 1. Populate `_quarto.yml` with the following configuration (replace `username/sandbox` with your actual GitHub username/organization and repository name). If you are using RStudio you can edit the `_quarto.yml` directly in the IDE. 
 
+{{< alert >}}
+Under `repo-url` you must change `username` to the **user/orgaization** name where the project is hosted & `sandbox` to the correct **repo name**. 
+{{< /alert >}}
+
 *If you prefer modifing the file using `cat` like we did above for the `.gitignore` file, simply add `cat << 'EOF' > _quarto.yml` at the top of the code and `EOF` at the bottom.*
 
 ```yaml
@@ -330,7 +342,7 @@ execute:
 
 website:
   title: "Reproducible Bioinformatics Workflows"
-  repo-url: https://github.com/username/sandbox
+  repo-url: https://github.com/username/sandbox # <-- your user/prganization name + repo name
   repo-actions: [edit, issue]
   navbar:
     left:
@@ -718,8 +730,8 @@ git push -u origin test/pr-preview
    1. Go to your repository on GitHub and click the yellow **Compare & pull request** button.
    2. Click **Create pull request**.
    3. Watch the **Checks** section at the bottom of the PR—you will see **Deploy PR Preview** run (~1 minute).
-   4. Once it turns green, **github-actions[bot]** will post a comment directly on your PR with a live link (`https://<username>.github.io/sandbox/pr-preview/pr-1/`).
-   5. Click that link and navigate to **Workflows > Example Bioinformatic Workflow** to confirm your new `## PR Preview Test` heading appears on the staging site while your live production site (`https://<username>.github.io/sandbox/`) remains unchanged.
+   4. Once it turns green, **github-actions[bot]** will post a comment directly on your PR with a live link (`https://username.github.io/sandbox/pr-preview/pr-1/`).
+   5. Click that link and navigate to **Workflows > Example Bioinformatic Workflow** to confirm your new `## PR Preview Test` heading appears on the staging site while your live production site (`https://username.github.io/sandbox/`) remains unchanged.
 
 5. Merge & Verify Cleanup
    1. Back on the GitHub PR page, click **Merge pull request > Confirm merge**, then click **Delete branch**.
