@@ -1,25 +1,31 @@
 ---
-title: "Project Architecture & One-Time Setup"
+title: "1. Project Architecture & One-Time Setup"
 summary: "Initializing a reproducible Quarto, R, targets, and GitHub Pages bioinformatics repository"
 layout: single # changed from mod-single
 showSummary: true
 weight: -10
+series: ["Documentation"]
+series_order: 1
 ---
+
+
+{{< alert >}}
+For the purposes of this tutorial, the dummy user name is **`username`** and the dummy project name is **`sandbox`**. **Be sure to modify the code below to reflect your user name & the name of your project**
+{{< /alert >}}
 
 
 ## Overview & System Architecture
 
 This guidebook covers the **one-time initialization** performed by the project lead to establish a reproducible bioinformatic website suitable as an *addendum* for a peer-reviewed publication's *Code and Data Availability* section.
 
-### Why The Architecture Works This Way
-
 Running heavy bioinformatics software (e.g., `BLAST`, `mothur`, `MED`) and processing gigabytes of sequencing data inside GitHub's cloud servers (GitHub Actions) is slow, expensive, and prone to crashes. Instead, our repository separates **heavy computation** from **website publishing**:
 
 1. **[`renv`](https://rstudio.github.io/renv/articles/renv.html) (R Environment Isolation):** Records the exact version of every R package used in the project inside a `renv.lock` file so every collaborator runs identical code.
 
-2. **[`targets`](https://books.ropensci.org/targets/) (`_targets/`):** A pipeline tool for R that orchestrates long bioinformatic steps, tracks dependencies, and caches intermediate R objects locally. `_targets/` stays on your local computer and is ignored by `git`.
+2. **[`targets`](https://books.ropensci.org/targets/) (`_targets/`, *Optional for heavy pipelines*):** A pipeline tool for R that orchestrates long bioinformatics steps, tracks dependencies, and caches intermediate R objects locally. `_targets/` stays on your local computer and is ignored by Git. *(For lightweight projects, you can skip `targets` and run R code directly inside `.qmd` chunks.)*
 
-3. **External Storage (e.g., Figshare):** Raw data (FASTA, FASTQ, BAM files) live on Figshare for example with permanent DOIs. An R script downloads them locally into `data/` on demand.
+
+3. **External Storage (e.g., Figshare):** Raw data (e.g., FASTA, FASTQ, BAM files) live on Figshare for example with permanent DOIs. An R script downloads them locally into `data/` on demand.
 
 4. **Quarto Freeze (`_freeze/`):** When you render a Quarto (`.qmd`) document locally, Quarto saves the computational outputs (tables, plots, summary numbers) inside the `_freeze/` folder. We commit `_freeze/` to `git` so GitHub Actions can build the HTML website in seconds without needing R or bioinformatic CLI (Command-line interface) tools installed.
 
@@ -41,26 +47,29 @@ renv::snapshot()         # Records the exact version into renv.lock for the rest
 
 We will revist this many times so you do not need to worry about it now. Just know that we will be installing packages using this approach. 
 
+---
+
 ## Prerequisites
 
 Before beginning, ensure the project lead has the following installed on their computer:
 
-* **git:** Version 2.30 or higher ([Download & Install git](https://git-scm.com)).
+* **git:** Version 2.30 or higher ([Download & Install git](https://git-scm.com/downloads)).
 * **GitHub Account:** A free account on [GitHub](https://github.com/) with SSH keys or a Personal Access Token configured.
-* **R** R version 4.3+ recommended ([Download & Install R](https://r-project.org)).
+* **R:** R version 4.3+ recommended ([Download & Install R](https://r-project.org)).
 * **RStudio:** ([Download & Install RStudio](https://posit.co/downloads)). You can also use [Positron](https://positron.posit.co/) or [VS Code](https://code.visualstudio.com/) if you prefer a differnt IDE (Integrated Development Environment). 
 * **Quarto CLI:** Version 1.4 or higher ([Download & Install Quarto](https://quarto.org)).
-* **Required R Packages:** Open R and install the foundational packages:
+* **Global `renv` Package:** Open R once and install `renv` globally so it can bootstrap your project environment:
 
 ```r
 # in R 
 install.packages("renv")
 ```
+---
 
-## Step 1: Create the GitHub Repository & Clone Locally
+## Step 1: Create the GitHub Repo & Clone Locally
 
 1. Log into [GitHub](https://github.com/) and click **New** to create a new repository.
-2. Name your repository (e.g., `sandbox`).
+2. Name your repository (e.g., `sandbox`). Whether you host at a root domain (`<user-or-org>.github.io`) or a project subpath (`<user-or-org>.github.io/<project>/`), the setup is identical.
 3. Under **Configuration**:
 - Set visibility to **Public** (required for free GitHub Pages and public peer-review access).
 - Select **Add a README file**. 
@@ -78,7 +87,7 @@ cd sandbox
 
 ---
 
-## Step 2: Initialize the Directory Structure
+## Step 2: Initialize Directory Structure
 
 Once inside your cloned repository run the following commands to create all required starter folders and empty files:
 
@@ -206,8 +215,6 @@ echo "Raw datasets are hosted on Figshare and downloaded automatically into this
 
 `renv` creates a project-specific R library so every collaborator uses the exact same package versions without interfering with other projects on their computer.
 
-1. Launch **R** inside your project root directory (either by opening RStudio/Positron in this folder, or by typing `R` in your terminal).
-
 1. **Open R inside your project root directory** using whichever tool you prefer (avoid using `setwd()`, as `renv` needs R to start directly inside the project root so `.Rprofile` loads automatically):
    * **Option A — RStudio (Recommended):**
      1. Open RStudio.
@@ -221,7 +228,7 @@ echo "Raw datasets are hosted on Figshare and downloaded automatically into this
      1. Make sure your terminal prompt is inside `sandbox` (`pwd` to verify), then type `R` and press **Enter**.
 
 
-2. Initialize `renv` by running the following command in the RStudio console:
+2. Initialize `renv` by running the following command in the **R Console**:
 
 ```r
 # in R
@@ -246,7 +253,7 @@ Restarting R session...
 
 *(Note: Because the project scripts are still empty, `renv` will create a baseline `renv.lock` file containing only `renv` itself, create a `renv/` folder, and update `.Rprofile` so future R sessions automatically activate this environment.)*
 
-3. Now install the core packages required to build the pipeline and render Quarto documents into your new project library:
+3. **Install the core packages** required to render Quarto documents and run pipelines into your isolated project library using `renv::install()` (omit `"targets"` and `"tarchetypes"` if you are not using `targets`):
 
 ```r
 # in R
@@ -254,6 +261,8 @@ renv::install(c("targets", "tarchetypes", "rmarkdown", "knitr"))
 ```
 
 *(Optional: Add any other baseline packages your team will use across workflows, such as `"tidyverse"` or `"BiocManager"`.)*
+
+Type `Y` and press **Enter** when prompted. *(Note: `renv::install()` checks your local R cache first and links pre-compiled binaries rapidly.)*
 
 4. Record these installed package versions into `renv.lock`:
 
@@ -265,7 +274,7 @@ If prompted to confirm updating the lockfile, type `y` and press **Enter**. Othe
 
 (Quick note on `renv` behavior: because your project scripts are still empty, `renv` uses "implicit" snapshot mode by default, meaning `renv::snapshot()` only records packages that are explicitly referenced via `library()` or `pkg::` in your project files. Once you write `_targets.R` and `workflows/example-workflow.qmd` in **Step 6**, running `renv::snapshot()` will automatically detect `targets` and any other packages you use and add them to `renv.lock`. I will include a `renv::snapshot()` reminder at the end of Step 6 so nothing gets missed.)
 
-5. Verify that Git is tracking the right files (`renv.lock`, `.Rprofile`, and `renv/activate.R`) while ignoring the heavy `renv/library/` folder:
+5. **Verify Git tracking:** 
    * **If using RStudio / Positron / VS Code:** Switch to the built-in **Terminal** tab (next to the Console tab) and run `git status`. Keep your IDE open for the remaining steps—you can edit files directly in the editor pane or run commands in the Terminal tab.
    * **If using a standalone terminal:** Type `q()` in the R console (and enter `n` when asked to save the workspace image) to return to your shell prompt, then run `git status`.
 
@@ -296,11 +305,15 @@ Untracked files:
 nothing added to commit but untracked files present (use "git add" to track)
 ```
 
+Verify that Git is tracking the right files (`renv.lock`, `.Rprofile`, and `renv/activate.R`) while ignoring the heavy `renv/library/` folder.
+
 ---
 
-## Step 5: Configure Quarto (`_quarto.yml`) & `freeze: auto`
+## Step 5: Configure Quarto 
 
-The `_quarto.yml` file controls your website's navigation bar, theme, and code execution behavior. The most important setting here is `freeze: auto`, which tells Quarto to re-run code chunks **only** when the source `.qmd` file changes locally, and reuse stored `_freeze/` results everywhere else (including GitHub Actions).
+The `_quarto.yml` file controls your website's navigation bar, theme, and code execution behavior. Two settings here are critical:
+* `execute-dir: project`: Ensures all `.qmd` code chunks run from the project root directory (so relative paths to `_targets/` and `data/` always resolve cleanly).
+* `freeze: auto`: Tells Quarto to re-run code chunks **only** when the source `.qmd` file changes locally, and reuse stored `_freeze/` results everywhere else (including GitHub Actions).
 
 1. Populate `_quarto.yml` with the following configuration (replace `username/sandbox` with your actual GitHub username/organization and repository name). If you are using RStudio you can edit the `_quarto.yml` directly in the IDE. 
 
@@ -354,7 +367,7 @@ Welcome to the reproducible bioinformatics companion website for our publication
 
 ## Step 6: Set Up External Data Fetching, `_targets.R`, & First Local Render
 
-To keep the website fast and reproducible, heavy computations and file downloads live in `R/` and `_targets.R`, while `.qmd` files simply load pre-computed results.
+To keep the website fast and reproducible, heavy computations and file downloads live in `R/` and `_targets.R`, while `.qmd` files load pre-computed results. *(If your project does not require `targets`, skip 6B and run your R code directly inside `workflows/example-workflow.qmd`.)*
 
 1. Create the Figshare Data Helper (`R/fetch_data.R`)
 
@@ -478,7 +491,7 @@ nothing added to commit but untracked files present (use "git add" to track)
 ```
 
 ---
-## Step 7: Set Up GitHub Actions & Pull Request Previews
+## Step 7: GitHub Actions & Pull Request Previews
 
 To support both the live website and temporary Pull Request (PR) previews on GitHub Pages, GitHub Actions will publish compiled HTML files to a dedicated `gh-pages` branch.
 
@@ -642,9 +655,9 @@ To https://github.com/jarrodscott/sandbox.git
 
    1. Go to your repository on GitHub and click the **Actions** tab.
    2. You should see the **Deploy Production Site** workflow running (yellow spinning icon). Wait ~1–2 minutes until it turns into a green checkmark.
-   3. Return to **Settings > Pages** and click **Visit site** (or navigate to `https://<your-username>.github.io/<repo-name>/`). Your Quarto website is now live!
+   3. Return to **Settings > Pages** and click **Visit site** (or navigate to `https://username.github.io/sandbox/`). Your Quarto website is now live!
 
-3. Protect `main` from Accidental Direct Pushes. To ensure all future changes go through Pull Requests and code review:
+3. Protect `main` from Accidental Direct Pushes with a Branch Ruleset. To ensure all future changes go through Pull Requests and code review:
 
    1. Go to **Settings > Branches** and click **Add branch ruleset** (or **Settings > Rules > Rulesets**).
    2. In **Ruleset Name**: Type `Protect main`.
@@ -655,6 +668,10 @@ To https://github.com/jarrodscott/sandbox.git
       - Under *Branch lifecycle*: **Block force pushes**  (prevents rewriting shared commit history)
       - Under *Peer review*: **Require a pull request before merging** (leave *Required approvals* at `1` for a team, or `0` while testing solo).
    6. Click **Create** at the bottom of the page
+
+4. Invite Collaborators    
+
+Go to **Settings > Collaborators** (or **Collaborators and teams** for an organization), click **Add people**, and invite your teammates with **Write** access.
 
 ## 9. Testing the Pull Request
 
@@ -745,11 +762,10 @@ Fast-forward
  ```
 
 
-## 10. Invite Collaborators
+## 10. Archiving for Publication (Zenodo Integration)
 
-Go to **Settings > Collaborators** (or **Collaborators and teams** for an organization), click **Add people**, and invite your teammates with **Write** access.
+When your manuscript is ready for submission:
+1. Link your public GitHub repository to [Zenodo](https://zenodo.org/) (**GitHub > Settings > GitHub** inside Zenodo).
+2. Create a **Release** on GitHub (e.g., `v1.0.0`).
+3. Zenodo will automatically archive the exact repository state (including `_freeze/` and `renv.lock`) and mint a permanent **DOI** to cite alongside your Figshare data DOIs in your manuscript's *Code and Data Availability* section.
 
-
-{{< alert >}}
-For the purposes of this tutorial, the dummy user name is **`username`** and the dummy project name is **`sandbox`**. **Be sure to modify the code below to reflect the #name of your project**
-{{< /alert >}}

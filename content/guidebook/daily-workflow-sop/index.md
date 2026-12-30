@@ -1,19 +1,21 @@
 ---
-title: "Team Standard Operating Procedure (SOP)"
+title: "2. Team Standard Operating Procedure (SOP)"
 summary: "Daily Git, R, targets, and Quarto workflow for collaborators"
 layout: single # changed from mod-single
 showSummary: true
 weight: -20
+series: ["Documentation"]
+series_order: 2
 ---
 
 ## How The Collaborative Workflow Works
 
 To prevent teammates from overwriting each other's code or breaking the live website, **nobody pushes directly to the `main` branch**. Instead, all work happens on isolated **feature branches** and is reviewed through **Pull Requests (PRs)**.
 
-### Key Tools You Will Use
+### Key Tools 
 
 * **[`renv`](https://rstudio.github.io/renv/articles/renv.html) (`renv.lock`):** Isolates this project's R packages from your global R library so everyone runs *identical package versions*.
-* **[`targets`](https://books.ropensci.org/targets/) (`_targets.R`):** Orchestrates heavy bioinformatics steps and external command-line tools locally, saving intermediate R objects in your local `_targets/` folder (ignored by Git).
+* **[`targets`](https://books.ropensci.org/targets/) (`_targets.R`, *Optional*):** Orchestrates heavy bioinformatics steps and external command-line tools locally, saving intermediate R objects in your local `_targets/` folder (ignored by Git). *(For lightweight workflows without `targets`, run R code directly inside your `.qmd` chunks.)*
 * **Quarto Freeze (`_freeze/`):** When you render a `.qmd` page locally, Quarto saves its plots and tables inside `_freeze/`. You commit `_freeze/` to Git so GitHub Actions can publish your page in seconds without needing to re-run heavy bioinformatics software in the cloud.
 * **Pull Request (PR) Previews:** When you open a PR on GitHub, an automated bot builds a temporary live preview of your changes and posts a link in the PR comments so teammates can visually inspect your rendered figures before merging.
 
@@ -23,7 +25,7 @@ To prevent teammates from overwriting each other's code or breaking the live web
 
 Every teammate must complete these onboarding steps **once** before contributing to the repository.
 
-### 1. Software Prerequisites
+#### 1. Software Prerequisites
 
 * **Git** installed and configured with your name and email in your terminal:
 
@@ -50,7 +52,7 @@ git clone https://github.com/username/sandbox.git sandbox-teammate
 cd sandbox-teammate
 ```
 
-### 2. Clone the Repository & Restore Project R Packages
+#### 2. Clone the Repo & Restore Project R Packages
 
 1. Open your terminal, navigate to the folder where you store coding projects, and clone the repository (replace `username/sandbox` with your actual repository URL):
 
@@ -86,6 +88,8 @@ renv::restore()
 ```
 
 Type `Y` and press **Enter** when prompted. *(Note: On macOS and Windows, `renv` usually downloads fast pre-compiled binaries. If you have already installed any of these package versions in another `renv` project, `renv` will link them instantaneously from your local cache.)*
+
+---
 
 ## Daily Step-by-Step Workflow
 
@@ -130,9 +134,9 @@ Now return to your local terminal (or the **Terminal** tab in RStudio) inside yo
 
 ---
 
-### Phase 2: Develop Your Bioinformatics Pipeline (`targets`)
+### Phase 2: Develop Bioinformatics Pipeline
 
-Keep slow computations, data downloads, and external command-line calls inside `R/` scripts and `_targets.R`, **not** inside `.qmd` code chunks.
+Keep slow computations, data downloads, and external command-line calls inside `R/` scripts and `_targets.R`, **not** inside `.qmd` code chunks. *(If your project does not use `targets`, place your modular helper functions in `R/` and call them directly from your `.qmd` page in Phase 3.)*
 
 1. **Create a modular helper function in `R/`:**
    Create a new R script for your analysis (for example, `R/gc_analysis.R`):
@@ -268,6 +272,7 @@ Type `Y` if prompted so `renv.lock` stays up to date for your teammates. *(If yo
 # in CLI
 git status
 ```
+
 ```text
 On branch workflow/gc-content-analysis
 Changes not staged for commit:
@@ -380,51 +385,3 @@ Fast-forward
 Deleted branch workflow/gc-content-analysis (was e95d5ef).
 ```
 
-## Frequently Asked Questions (FAQ)
-
-### Why do we commit `_freeze/` to Git instead of letting GitHub Actions run R?
-Bioinformatics workflows often depend on Linux/macOS command-line binaries (like `samtools` or `BLAST`), large reference genomes, and hours of compute time. GitHub Actions runners have limited disk space and reset on every run. Committing `_freeze/` preserves the exact computational outputs from your workstation so GitHub Actions only needs to assemble HTML pages.
-
-### What if two people need to edit the same `.qmd` file?
-Coordinate via GitHub Issues first. Because `_freeze/` stores execution snapshots tied to specific `.qmd` files, simultaneous edits to the same `.qmd` file on different branches will cause merge conflicts inside `_freeze/`. Keep each bioinformatic analysis in its own separate `.qmd` file whenever possible.
-
-### How do I share `_targets/` objects with a teammate without using Git?
-Normally, teammates simply run `targets::tar_make()` locally, which downloads the Figshare inputs via `R/fetch_data.R` and reproduces `_targets/` automatically. For multi-hour pipelines, you can optionally share a compressed archive of `_targets/` directly or configure `targets` cloud storage (e.g., AWS S3 or Google Cloud Storage).
-
-### I updated a function in `R/`, why didn't `quarto render` update my page?
-Because `freeze: auto` only watches for edits inside the `.qmd` file itself! If you modified an external script in `R/` or updated a target in `_targets.R`, first run `targets::tar_make()` in R, then force Quarto to re-execute that specific page with:
-```bash
-quarto render workflows/your-file.qmd --execute
-```
-
-### How do I install a new R package mid-project?
-Always use `renv::install("package_name")` inside the project's R console rather than `install.packages()`, reference the package via `library()` or `pkg::` in your `.R` or `.qmd` code, and then run `renv::snapshot()` so `renv.lock` updates for the rest of the team.
-
----
-
-## Troubleshooting Common Issues
-
-### 1. Git & GitHub Issues
-
-| Problem | Cause | Solution |
-| :--- | :--- | :--- |
-| **`rejected: failed to push some refs`** | Someone merged changes to `main` (or pushed to your branch) that you don't have locally. | Run `git pull origin main` (or `git pull origin your-branch`), resolve any conflicts, and push again. |
-| **Merge conflict in `_freeze/`** | Two teammates rendered the same `.qmd` file on different branches. | Accept incoming changes (`git checkout --theirs _freeze/`), delete the conflicted `_freeze/<file>` subfolder, re-run `quarto render workflows/your-file.qmd`, and commit. |
-| **Accidentally committed a huge FASTA/BAM file** | File was placed outside `data/` or didn't match `.gitignore` rules before committing. | **Before pushing:** run `git reset --soft HEAD~1`, move the file into `data/`, add its extension to `.gitignore`, and re-commit. |
-| **Accidentally started coding on `main`** | Forgot to run `git checkout -b` before making edits. | Before committing, run `git checkout -b workflow/new-branch`. Your uncommitted changes will move safely onto the new branch. |
-| **GitHub rejects `git push` on `main`** | Branch ruleset protection is working as intended—direct pushes to `main` are blocked. | Create a feature branch (`git checkout -b workflow/my-changes`), push that branch (`git push -u origin workflow/my-changes`), and open a Pull Request. |
-
-### 2. R & `renv` Issues
-
-| Problem | Cause | Solution |
-| :--- | :--- | :--- |
-| **`Error in library(pkg): there is no package called '...'`** | Either a teammate added a package to `renv.lock` that you haven't synced yet, or you installed a package globally outside `renv`. | Run `renv::restore()` in R to sync with `renv.lock`. If it is a brand-new package you need, run `renv::install("pkg")` followed by `renv::snapshot()`. |
-| **`renv::restore()` fails on a Bioconductor/compiled package** | System-level C/C++ libraries (e.g., `libcurl`, `zlib`, `htslib`) are missing on Linux/macOS. | Check the R error message for the missing OS library and install it via `brew install` (macOS) or `sudo apt-get install` (Ubuntu), then re-run `renv::restore()`. |
-
-### 3. Quarto & `targets` Issues
-
-| Problem | Cause | Solution |
-| :--- | :--- | :--- |
-| **`Error: targets data store _targets not found`** | Either `targets::tar_make()` hasn't been run locally yet, or `execute-dir: project` is missing from `_quarto.yml`. | First ensure `execute-dir: project` is set under `project:` in `_quarto.yml`, then run `targets::tar_make()` in R before running `quarto render`. |
-| **PR Preview link never appears in GitHub PR** | Workflow permissions are set to read-only, or the YAML syntax in `.github/workflows/` has an error. | Check the **Actions** tab on GitHub, click the failed workflow run, and read the error log. Ensure **Read and write permissions** is enabled under **Settings > Actions > General**. |
-| **Broken links or missing plots on live site, but works locally** | A `.qmd` file was edited without re-rendering locally, or a static image wasn't committed to Git. | Run `quarto render` locally, check `git status` to ensure all `_freeze/` and image files are tracked, and push via a PR. |

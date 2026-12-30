@@ -20,6 +20,16 @@
   pageRef = "posts/"
   weight = 10
 
+[[main]]
+name = "Resources"
+weight = 20
+
+[[main]]
+name = "Collaboration with GitHub & Quarto"
+parent = "Resources"
+pageRef = "guidebook"
+weight = 10
+
 #[[main]]
 #   name = "Tags"
 #   pageRef = "tags"
