@@ -317,3 +317,292 @@ sup:has(> a.footnote-ref) {
     filter: saturate(1.5) brightness(1.1) !important;
 }
 
+/* ==========================================================================
+   Controls Code block colors
+   ========================================================================== */
+
+/* =========================================
+   1. BASE CONTAINER & HEADER LABEL SETUP
+   ========================================= */
+.highlight-wrapper {
+  border-top: 1px solid rgba(156, 163, 175, 0.35);
+  border-right: 1px solid rgba(156, 163, 175, 0.35);
+  border-bottom: 1px solid rgba(156, 163, 175, 0.35);
+  border-left-width: 5px;
+  border-left-style: solid;
+  border-left-color: #9ca3af;
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+/* Shared styling for the top header bar */
+.highlight-wrapper:has(code[data-lang="r"])::before,
+.highlight-wrapper:has(code[data-lang="R"])::before,
+.highlight-wrapper:has(code[data-lang="python"])::before,
+.highlight-wrapper:has(code[data-lang="py"])::before,
+.highlight-wrapper:has(code[data-lang="bash"])::before,
+.highlight-wrapper:has(code[data-lang="sh"])::before,
+.highlight-wrapper:has(code[data-lang="shell"])::before,
+.highlight-wrapper:has(code[data-lang="yaml"])::before,
+.highlight-wrapper:has(code[data-lang="yml"])::before,
+.highlight-wrapper:has(code[data-lang="markdown"])::before,
+.highlight-wrapper:has(code[data-lang="md"])::before,
+.highlight-wrapper:has(code[data-lang="text"])::before {
+  display: block;
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.45rem 1rem 0.25rem 1rem;
+  border-bottom: 1px solid rgba(156, 163, 175, 0.2);
+}
+
+/* Make inner .highlight and <pre> transparent so wrapper tint shows through */
+.highlight-wrapper:has(code[data-lang="r"]) .highlight,
+.highlight-wrapper:has(code[data-lang="R"]) .highlight,
+.highlight-wrapper:has(code[data-lang="python"]) .highlight,
+.highlight-wrapper:has(code[data-lang="py"]) .highlight,
+.highlight-wrapper:has(code[data-lang="bash"]) .highlight,
+.highlight-wrapper:has(code[data-lang="sh"]) .highlight,
+.highlight-wrapper:has(code[data-lang="shell"]) .highlight,
+.highlight-wrapper:has(code[data-lang="r"]) pre,
+.highlight-wrapper:has(code[data-lang="R"]) pre,
+.highlight-wrapper:has(code[data-lang="python"]) pre,
+.highlight-wrapper:has(code[data-lang="py"]) pre,
+.highlight-wrapper:has(code[data-lang="bash"]) pre,
+.highlight-wrapper:has(code[data-lang="sh"]) pre,
+.highlight-wrapper:has(code[data-lang="shell"]) pre {
+  background-color: transparent !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+/* Trim top padding on <pre> when a header label is present */
+.highlight-wrapper:has(code[data-lang="r"]) pre,
+.highlight-wrapper:has(code[data-lang="R"]) pre,
+.highlight-wrapper:has(code[data-lang="python"]) pre,
+.highlight-wrapper:has(code[data-lang="py"]) pre,
+.highlight-wrapper:has(code[data-lang="bash"]) pre,
+.highlight-wrapper:has(code[data-lang="sh"]) pre,
+.highlight-wrapper:has(code[data-lang="shell"]) pre,
+.highlight-wrapper:has(code[data-lang="yaml"]) pre,
+.highlight-wrapper:has(code[data-lang="yml"]) pre,
+.highlight-wrapper:has(code[data-lang="markdown"]) pre,
+.highlight-wrapper:has(code[data-lang="md"]) pre,
+.highlight-wrapper:has(code[data-lang="text"]) pre {
+  padding-top: 0.6rem !important;
+}
+
+/* =========================================
+   2. HEADER LABEL TEXT PER CONTEXT
+   ========================================= */
+
+/* Interactive R Console (default for ```r) */
+.highlight-wrapper:has(code[data-lang="r"])::before,
+.highlight-wrapper:has(code[data-lang="R"])::before {
+  content: "R Console";
+}
+
+/* Generic R Script (```r {script=true}) */
+.highlight-wrapper[data-script]:has(code[data-lang="r"])::before,
+.highlight-wrapper[data-script]:has(code[data-lang="R"])::before {
+  content: "R Script";
+}
+
+/* R Script WITH filename (```r {filename="R/fetch_data.R"}) */
+.highlight-wrapper[data-filename]:has(code[data-lang="r"])::before,
+.highlight-wrapper[data-filename]:has(code[data-lang="R"])::before {
+  content: "R Script  •  " attr(data-filename);
+  text-transform: none;
+}
+
+/* Python (with optional filename support) */
+.highlight-wrapper:has(code[data-lang="python"])::before,
+.highlight-wrapper:has(code[data-lang="py"])::before {
+  content: "Python";
+}
+.highlight-wrapper[data-filename]:has(code[data-lang="python"])::before,
+.highlight-wrapper[data-filename]:has(code[data-lang="py"])::before {
+  content: "Python  •  " attr(data-filename);
+  text-transform: none;
+}
+
+/* Bash / Terminal */
+.highlight-wrapper:has(code[data-lang="bash"])::before,
+.highlight-wrapper:has(code[data-lang="sh"])::before,
+.highlight-wrapper:has(code[data-lang="shell"])::before {
+  content: "Terminal (Bash)";
+}
+
+/* YAML (with optional filename support) */
+.highlight-wrapper:has(code[data-lang="yaml"])::before,
+.highlight-wrapper:has(code[data-lang="yml"])::before {
+  content: "YAML";
+}
+.highlight-wrapper[data-filename]:has(code[data-lang="yaml"])::before,
+.highlight-wrapper[data-filename]:has(code[data-lang="yml"])::before {
+  content: "YAML  •  " attr(data-filename);
+  text-transform: none;
+}
+
+/* Markdown (with optional filename support) */
+.highlight-wrapper:has(code[data-lang="markdown"])::before,
+.highlight-wrapper:has(code[data-lang="md"])::before {
+  content: "Markdown";
+}
+.highlight-wrapper[data-filename]:has(code[data-lang="markdown"])::before,
+.highlight-wrapper[data-filename]:has(code[data-lang="md"])::before {
+  content: "Markdown  •  " attr(data-filename);
+  text-transform: none;
+}
+
+/* Output */
+.highlight-wrapper:has(code[data-lang="text"])::before {
+  content: "Output";
+}
+
+/* =========================================
+   3. LIGHT MODE COLORS (html:not(.dark))
+   ========================================= */
+
+/* R Console (Cobalt Blue) */
+html:not(.dark) .highlight-wrapper:has(code[data-lang="r"]),
+html:not(.dark) .highlight-wrapper:has(code[data-lang="R"]) {
+  border-left-color: #276dc3;
+  background-color: rgba(39, 109, 195, 0.06) !important;
+}
+html:not(.dark) .highlight-wrapper:has(code[data-lang="r"])::before,
+html:not(.dark) .highlight-wrapper:has(code[data-lang="R"])::before {
+  color: #1d4ed8;
+}
+
+/* R Script (Indigo) */
+html:not(.dark) .highlight-wrapper[data-script]:has(code[data-lang="r"]),
+html:not(.dark) .highlight-wrapper[data-script]:has(code[data-lang="R"]),
+html:not(.dark) .highlight-wrapper[data-filename]:has(code[data-lang="r"]),
+html:not(.dark) .highlight-wrapper[data-filename]:has(code[data-lang="R"]) {
+  border-left-color: #d97706;
+  background-color: rgba(217, 119, 6, 0.07) !important;
+}
+html:not(.dark) .highlight-wrapper[data-script]:has(code[data-lang="r"])::before,
+html:not(.dark) .highlight-wrapper[data-script]:has(code[data-lang="R"])::before,
+html:not(.dark) .highlight-wrapper[data-filename]:has(code[data-lang="r"])::before,
+html:not(.dark) .highlight-wrapper[data-filename]:has(code[data-lang="R"])::before {
+  color: #b45309;
+}
+
+/* Python (Amber) */
+html:not(.dark) .highlight-wrapper:has(code[data-lang="python"]),
+html:not(.dark) .highlight-wrapper:has(code[data-lang="py"]) {
+  border-left-color: #6366f1;
+  background-color: rgba(99, 102, 241, 0.07) !important;
+}
+html:not(.dark) .highlight-wrapper:has(code[data-lang="python"])::before,
+html:not(.dark) .highlight-wrapper:has(code[data-lang="py"])::before {
+  color: #4338ca;
+}
+
+/* Bash / Terminal (Emerald Green) */
+html:not(.dark) .highlight-wrapper:has(code[data-lang="bash"]),
+html:not(.dark) .highlight-wrapper:has(code[data-lang="sh"]),
+html:not(.dark) .highlight-wrapper:has(code[data-lang="shell"]) {
+  border-left-color: #16a34a;
+  background-color: rgba(22, 163, 74, 0.06) !important;
+}
+html:not(.dark) .highlight-wrapper:has(code[data-lang="bash"])::before,
+html:not(.dark) .highlight-wrapper:has(code[data-lang="sh"])::before,
+html:not(.dark) .highlight-wrapper:has(code[data-lang="shell"])::before {
+  color: #15803d;
+}
+
+html:not(.dark) .highlight-wrapper:has(code[data-lang="yaml"])::before,
+html:not(.dark) .highlight-wrapper:has(code[data-lang="yml"])::before,
+html:not(.dark) .highlight-wrapper:has(code[data-lang="markdown"])::before,
+html:not(.dark) .highlight-wrapper:has(code[data-lang="md"])::before {
+  color: #6b7280;
+}
+
+/* Output (text) */
+html:not(.dark) .highlight-wrapper:has(code[data-lang="text"])::before {
+  color: #6b7280;
+}
+
+/* =========================================
+   4. DARK MODE COLORS (html.dark)
+   ========================================= */
+
+/* R Console (Sky Blue) */
+html.dark .highlight-wrapper:has(code[data-lang="r"]),
+html.dark .highlight-wrapper:has(code[data-lang="R"]) {
+  border-left-color: #60a5fa;
+  background-color: rgba(96, 165, 250, 0.10) !important;
+}
+html.dark .highlight-wrapper:has(code[data-lang="r"])::before,
+html.dark .highlight-wrapper:has(code[data-lang="R"])::before {
+  color: #93c5fd;
+}
+
+/* R Script (Soft Indigo) */
+html.dark .highlight-wrapper[data-script]:has(code[data-lang="r"]),
+html.dark .highlight-wrapper[data-script]:has(code[data-lang="R"]),
+html.dark .highlight-wrapper[data-filename]:has(code[data-lang="r"]),
+html.dark .highlight-wrapper[data-filename]:has(code[data-lang="R"]) {
+  border-left-color: #fbbf24;
+  background-color: rgba(251, 191, 36, 0.10) !important;
+}
+html.dark .highlight-wrapper[data-script]:has(code[data-lang="r"])::before,
+html.dark .highlight-wrapper[data-script]:has(code[data-lang="R"])::before,
+html.dark .highlight-wrapper[data-filename]:has(code[data-lang="r"])::before,
+html.dark .highlight-wrapper[data-filename]:has(code[data-lang="R"])::before {
+  color: #fde68a;
+}
+
+/* Python (Soft Yellow) */
+html.dark .highlight-wrapper:has(code[data-lang="python"]),
+html.dark .highlight-wrapper:has(code[data-lang="py"]) {
+  border-left-color: #818cf8;
+  background-color: rgba(129, 140, 248, 0.11) !important;
+}
+html.dark .highlight-wrapper:has(code[data-lang="python"])::before,
+html.dark .highlight-wrapper:has(code[data-lang="py"])::before {
+  color: #c7d2fe;
+}
+
+/* Bash / Terminal (Neon Mint Green) */
+html.dark .highlight-wrapper:has(code[data-lang="bash"]),
+html.dark .highlight-wrapper:has(code[data-lang="sh"]),
+html.dark .highlight-wrapper:has(code[data-lang="shell"]) {
+  border-left-color: #4ade80;
+  background-color: rgba(74, 222, 128, 0.10) !important;
+}
+html.dark .highlight-wrapper:has(code[data-lang="bash"])::before,
+html.dark .highlight-wrapper:has(code[data-lang="sh"])::before,
+html.dark .highlight-wrapper:has(code[data-lang="shell"])::before {
+  color: #86efac;
+}
+
+/* Dark Mode Header Text */
+html.dark .highlight-wrapper:has(code[data-lang="yaml"])::before,
+html.dark .highlight-wrapper:has(code[data-lang="yml"])::before,
+html.dark .highlight-wrapper:has(code[data-lang="markdown"])::before,
+html.dark .highlight-wrapper:has(code[data-lang="md"])::before {
+  color: #9ca3af;
+}
+
+/* Output (text) */
+html.dark .highlight-wrapper:has(code[data-lang="text"])::before {
+  color: #9ca3af;
+}
+
+/* =========================================
+   5. TEXT / OUTPUT BLOCK OVERRIDES
+   ========================================= */
+.highlight-wrapper:has(code[data-lang="text"]) {
+  border-left: 1px solid rgba(156, 163, 175, 0.35) !important;
+}
+
+.highlight-wrapper:has(code[data-lang="text"]) .copy-button,
+.highlight-wrapper:has(code[data-lang="text"]) button {
+  display: none !important;
+}

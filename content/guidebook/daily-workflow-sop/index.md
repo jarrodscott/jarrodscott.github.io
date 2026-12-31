@@ -46,7 +46,6 @@ Every teammate must complete these onboarding steps **once** before contributing
 If you actually want to test this yourself, do this first.
 
 ```bash
-# in CLI
 cd ~/Desktop
 git clone https://github.com/username/sandbox.git sandbox-teammate
 cd sandbox-teammate
@@ -57,7 +56,6 @@ cd sandbox-teammate
 1. Open your terminal, navigate to the folder where you store coding projects, and clone the repository (replace `username/sandbox` with your actual repository URL):
 
 ```bash
-# in CLI
 git clone https://github.com/username/sandbox.git
 cd sandbox
 ```
@@ -83,7 +81,6 @@ cd sandbox
 Run the following command in the **R Console** to install the exact R package versions recorded in `renv.lock`:
 
 ```r
-# in R
 renv::restore()
 ```
 
@@ -119,17 +116,18 @@ Before writing any code, check the **Issues** tab on GitHub so teammates know wh
 Now return to your local terminal (or the **Terminal** tab in RStudio) inside your project folder.
 
 1. **Switch to your local `main` branch and download any updates** merged by teammates since you last worked:
+
    ```bash
-   # in CLI
    git checkout main
    git pull origin main
    ```
 
 2. **Create and switch to a new feature branch** for your task. Always use a short, descriptive branch name with a prefix like `workflow/`, `fix/`, or `docs/` (and no spaces):
+
    ```bash
-   # in CLI
    git checkout -b workflow/gc-content-analysis
    ```
+
    the output should say something like `Switched to a new branch 'workflow/gc-content-analysis'`. *(Verify you are on the new branch by running `git branch`—the active branch will have an asterisk `*` next to it.)*
 
 ---
@@ -142,7 +140,6 @@ Keep slow computations, data downloads, and external command-line calls inside `
    Create a new R script for your analysis (for example, `R/gc_analysis.R`):
 
 ```bash
-# in CLI
 cat << 'EOF' > R/gc_analysis.R
 calculate_gc_summary <- function(stats_df) {
   stats_df$notes <- ifelse(stats_df$value > 100, "High count/length", "Percentage metric")
@@ -158,7 +155,7 @@ EOF
 
    For example, after appending the new target, `_targets.R` looks like this:
 
-   ```r
+   ```r {filename="_targets.R"}
    library(targets)
    source("R/fetch_data.R")
    source("R/gc_analysis.R") # <-- Added
@@ -186,7 +183,6 @@ EOF
 3. **Run the pipeline locally in your R Console:**
 
 ```r
-# in R
 targets::tar_make()
 ```
 
@@ -195,7 +191,6 @@ Notice that `targets` skips any unchanged upstream targets and runs only your ne
 4. **Inspect your target output in the R Console** to confirm it worked as expected before writing your Quarto page:
 
 ```r
-# in R
 targets::tar_read(annotated_stats)
 ```
 ---
@@ -204,7 +199,7 @@ targets::tar_read(annotated_stats)
 
 1. **Create your new workflow file** inside `workflows/` (for example, `workflows/gc-content.qmd`) and load your pre-computed `targets` object using `targets::tar_read()`. In the RStudio **Files** pane from your root directory, navigate to `workflows/` and hit the **New File** button and select **Quarto Document**. Overwrite the existing text with the block below and Save the document.  
 
-````bash
+````markdown {filename="workflows/gc-content.qmd"}
 ---
 title: "GC Content Summary Workflow"
 ---
@@ -224,7 +219,7 @@ knitr::kable(annotated_table)
 
    Open `_quarto.yml` in RStudio (or your text editor) and add `- workflows/gc-content.qmd` under the **Workflows** menu:
 
-```yaml
+```yaml {filename="_quarto.yml"}
       - text: "Workflows"
         menu:
           - workflows/example-workflow.qmd
@@ -234,14 +229,12 @@ knitr::kable(annotated_table)
 3. **Render your new page locally** in your terminal so Quarto generates its cached outputs in `_freeze/`:
 
 ```bash
-# in CLI
 quarto render workflows/gc-content.qmd
 ```
 
 4. *(Optional)* Preview the full website locally to verify that the navigation bar, links, and tables render properly:
 
 ```bash
-# in CLI
 quarto preview
 ```
 Press `Ctrl + C` in the terminal when you are done previewing.
@@ -256,7 +249,6 @@ If you installed any new R packages via `renv::install()` while developing your 
 2. Run `renv::snapshot()` in your **R Console**:
 
 ```r
-# in R
 renv::snapshot()
 ```
 
@@ -269,7 +261,6 @@ Type `Y` if prompted so `renv.lock` stays up to date for your teammates. *(If yo
 1. **Inspect your modified files in the terminal:**
 
 ```bash
-# in CLI
 git status
 ```
 
@@ -295,7 +286,6 @@ no changes added to commit (use "git add" and/or "git commit -a")
 2. **Stage and commit your changes:**
 
 ```bash
-# in CLI
 git add .
 git commit -m "Add GC content summary workflow and frozen outputs"
 ```
@@ -311,7 +301,6 @@ git commit -m "Add GC content summary workflow and frozen outputs"
 3. **Push your feature branch to GitHub:**
 
 ```bash
-# in CLI
 git push -u origin workflow/gc-content-analysis
 ```
 
@@ -356,7 +345,6 @@ branch 'workflow/gc-content-analysis' set up to track 'origin/workflow/gc-conten
    * Back in your local terminal, switch to `main`, pull the newly merged changes, and delete your local feature branch:
 
 ```bash
-# in CLI
 git checkout main
 git pull origin main
 git branch -d workflow/gc-content-analysis

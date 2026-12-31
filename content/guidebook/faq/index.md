@@ -11,24 +11,31 @@ series_order: 3
 ## Frequently Asked Questions (FAQ)
 
 ### Why do we commit `_freeze/` to Git instead of letting GitHub Actions run R?
+
 Bioinformatics workflows often depend on Linux/macOS command-line binaries (like `samtools` or `BLAST`), large reference genomes, and hours of compute time. GitHub Actions runners have limited disk space and reset on every run. Committing `_freeze/` preserves the exact computational outputs from your workstation so GitHub Actions only needs to assemble HTML pages.
 
 ### Is `targets` strictly required for this setup?
+
 No. For lighter analyses that run quickly directly inside `.qmd` code chunks, you can skip `_targets.R` completely and rely on Quarto's `freeze: auto` alone to cache outputs in `_freeze/`.
 
 ### What if two people need to edit the same `.qmd` file?
+
 Coordinate via GitHub Issues first. Because `_freeze/` stores execution snapshots tied to specific `.qmd` files, simultaneous edits to the same `.qmd` file on different branches will cause merge conflicts inside `_freeze/`. Keep each bioinformatic analysis in its own separate `.qmd` file whenever possible.
 
 ### How do I share `_targets/` objects with a teammate without using Git?
+
 Normally, teammates simply run `targets::tar_make()` locally, which downloads the Figshare inputs via `R/fetch_data.R` and reproduces `_targets/` automatically. For multi-hour pipelines, you can optionally share a compressed archive of `_targets/` directly or configure `targets` cloud storage (e.g., AWS S3 or Google Cloud Storage).
 
 ### I updated a function in `R/`, why didn't `quarto render` update my page?
+
 Because `freeze: auto` only watches for edits inside the `.qmd` file itself! If you modified an external script in `R/` or updated a target in `_targets.R`, first run `targets::tar_make()` in R (if using `targets`), then force Quarto to re-execute that specific page with:
+
 ```bash
 quarto render workflows/your-file.qmd --execute
 ```
 
 ### How do I install a new R package mid-project?
+
 Always use `renv::install("package_name")` inside the project's R console rather than `install.packages()`, reference the package via `library()` or `pkg::` in your `.R` or `.qmd` code, and then run `renv::snapshot()` so `renv.lock` updates for the rest of the team.
 
 ---

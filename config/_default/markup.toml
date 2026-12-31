@@ -2,11 +2,17 @@
 # These settings are required for the theme to function.
 
 [goldmark]
-[goldmark.renderer]
-  unsafe = true
+  [goldmark.renderer]
+    unsafe = true
   [goldmark.parser]
     [goldmark.parser.attribute]
-      block = true  # Allows attributes below markdown blocks
+      block = true  # Allows attributes on markdown blocks
+  [goldmark.extensions]
+    [goldmark.extensions.passthrough]
+      enable = true
+      [goldmark.extensions.passthrough.delimiters]
+        block = [['\[', '\]'], ['$$', '$$']]
+        inline = [['\(', '\)'], ['$', '$']]
 
 [highlight]
   noClasses = false
@@ -14,18 +20,3 @@
 [tableOfContents]
   startLevel = 2
   endLevel = 3
-  
-# I added this section below
-[markup]
-  [markup.goldmark]
-    [markup.goldmark.extensions]
-      [markup.goldmark.extensions.passthrough]
-        enable = true
-        [markup.goldmark.extensions.passthrough.delimiters]
-          block = [['\[', '\]'], ['$$', '$$']]
-          inline = [['\(', '\)'], ['$', '$']] # Added '$' delimiters
-
-[params]
-  math = true 
-
-  

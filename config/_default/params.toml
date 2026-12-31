@@ -3,6 +3,7 @@ defaultAppearance = "light"
 autoSwitchAppearance = false
 enableA11y = true
 enableSearch = true
+math = true
 enableCodeCopy = true
 enableStructuredBreadcrumbs = true
 replyByEmail = false

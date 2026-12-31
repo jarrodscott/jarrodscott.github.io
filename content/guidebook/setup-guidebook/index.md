@@ -11,7 +11,6 @@ series_order: 1
 
 {{< alert >}}
 For the purposes of this tutorial, the dummy **user/orgaization** name is **`username`** and the **dummy project** name is **`sandbox`**. 
-
 Be sure to modify the code below to reflect your user/orgaization name & the name of your project!
 {{< /alert >}}
 
@@ -41,7 +40,6 @@ A note about `renv`.
 Whenever you or a teammate need a new package mid-project, you follow a simple two-step habit inside the project's R console:
 
 ```r
-# in R
 renv::install("dplyr")   # Installs into your local project library (and links from cache if available)
 renv::snapshot()         # Records the exact version into renv.lock for the rest of the team
 ```
@@ -63,7 +61,6 @@ Before beginning, ensure the project lead has the following installed on their c
 * **Global `renv` Package:** Open R once and install `renv` globally so it can bootstrap your project environment:
 
 ```r
-# in R 
 install.packages("renv")
 ```
 ---
@@ -86,12 +83,9 @@ Remember to swap in your  **user/orgaization** name where the project is hosted 
 Then clone it to your local machine via your terminal:
 
 ```bash
-# in CLI
 git clone https://github.com/username/sandbox.git
 cd sandbox
 ```
-
-
 
 ---
 
@@ -100,16 +94,15 @@ cd sandbox
 Once inside your cloned repository run the following commands to create all required starter folders and empty files:
 
 ```bash
-# in CLI
 mkdir -p R workflows data guides .github/workflows
 touch .gitignore _quarto.yml _targets.R index.qmd R/fetch_data.R workflows/example-workflow.qmd .github/workflows/deploy.yml .github/workflows/pr-preview.yml
 ```
 
 *(Note: Files and folders starting with a dot—like `.gitignore` and `.github`—are hidden by default in macOS Finder and Windows File Explorer. Creating them via the terminal commands above ensures they are named accurately without a hidden `.txt` extension.)*
 
-Or you can type `ls -la` to see the files (including the hidden files). *Note*, this will only display the files and directories in the root directory. To see contents of a subdirectory, like `.github/` you would type `ls -al .github/`
+Or you can type `ls -la` to see the files (including the hidden files). *Note*, this will only display the files and directories in the root directory. To see contents of a subdirectory, like `.github/` you would type `ls -al .github/`.
 
-Verify your starter folder structure by running `ls -la` (or `tree -a` if `tree` is installed). *Note*, `ls -la` will only display the files and directories in the root directory. To see contents of a subdirectory, like `.github/` you would type `ls -al .github/`
+Verify your starter folder structure by running `ls -la` (or `tree -a` if `tree` is installed). *Note*, `ls -la` will only display the files and directories in the root directory. To see contents of a subdirectory, like `.github/` you would type `ls -al .github/`/
 
 At this stage, your directory should look like this:
 
@@ -133,7 +126,7 @@ At this stage, your directory should look like this:
     └── example-workflow.qmd
 ```
 
-*(Note: The remaining folders mentioned in the overview—`renv/`, `renv.lock`, `_targets/`, `_freeze/`, and `_site/`—will be generated automatically by R and Quarto in Steps 4–6)*
+*(Note: The remaining folders mentioned in the overview—`renv/`, `renv.lock`, `_targets/`, `_freeze/`, and `_site/`—will be generated automatically by R and Quarto in Steps 4–6)*.
 
 ---
 
@@ -143,10 +136,9 @@ Because our project combines R, `targets`, Quarto, and large bioinformatics file
 
 Run the following command in your terminal to write the complete `.gitignore` rules into the empty file created in Step 2. Simply copy the code (using the copy button) and paste it directly in your terminal. 
 
-Alternatively, you can type `nano .gitignore`, which will open a terminal text editor, then paste the lines below (without the `cat << 'EOF' > .gitignore` at the top &  `EOF` at the bottom), save, and close the file
+Alternatively, you can type `nano .gitignore`, which will open a terminal text editor, then paste the lines below (without the `cat << 'EOF' > .gitignore` at the top &  `EOF` at the bottom), save, and close the file.
 
 ```bash
-# in CLI
 cat << 'EOF' > .gitignore
 # --- R & RStudio ---
 .Rproj.user
@@ -194,13 +186,11 @@ EOF
 Verify that `.gitignore` was populated properly by printing its contents in the terminal:
 
 ```bash
-# in CLI
 cat .gitignore
 ```
 > if you want to add more lines to the `.gitignore` file, run:
 
 ```bash
-# in CLI
 cat << 'EOF' >> .gitignore
 *.fna
 *.gb
@@ -214,7 +204,6 @@ If you need to modify or replace existing lines in the middle of a file rather t
 *(Optional)* Create a short `data/README.md` file so Git tracks the `data/` directory itself while ignoring all data files placed inside it:
 
 ```bash
-# in CLI
 echo "Raw datasets are hosted on Figshare and downloaded automatically into this folder via R/fetch_data.R." > data/README.md
 ```
 ---
@@ -239,7 +228,6 @@ echo "Raw datasets are hosted on Figshare and downloaded automatically into this
 2. Initialize `renv` by running the following command in the **R Console**:
 
 ```r
-# in R
 renv::init()
 ```
 
@@ -264,7 +252,6 @@ Restarting R session...
 3. **Install the core packages** required to render Quarto documents and run pipelines into your isolated project library using `renv::install()` (omit `"targets"` and `"tarchetypes"` if you are not using `targets`):
 
 ```r
-# in R
 renv::install(c("targets", "tarchetypes", "rmarkdown", "knitr"))
 ```
 
@@ -275,9 +262,9 @@ Type `Y` and press **Enter** when prompted. *(Note: `renv::install()` checks you
 4. Record these installed package versions into `renv.lock`:
 
 ```r
-# in R
 renv::snapshot()
 ```
+
 If prompted to confirm updating the lockfile, type `y` and press **Enter**. Otherwise it may say something like `The lockfile is already up to date`.
 
 (Quick note on `renv` behavior: because your project scripts are still empty, `renv` uses "implicit" snapshot mode by default, meaning `renv::snapshot()` only records packages that are explicitly referenced via `library()` or `pkg::` in your project files. Once you write `_targets.R` and `workflows/example-workflow.qmd` in **Step 6**, running `renv::snapshot()` will automatically detect `targets` and any other packages you use and add them to `renv.lock`. I will include a `renv::snapshot()` reminder at the end of Step 6 so nothing gets missed.)
@@ -287,7 +274,6 @@ If prompted to confirm updating the lockfile, type `y` and press **Enter**. Othe
    * **If using a standalone terminal:** Type `q()` in the R console (and enter `n` when asked to save the workspace image) to return to your shell prompt, then run `git status`.
 
 ```bash
-# in CLI
 git status
 ```
 
@@ -331,7 +317,7 @@ Under `repo-url` you must change `username` to the **user/orgaization** name whe
 
 *If you prefer modifing the file using `cat` like we did above for the `.gitignore` file, simply add `cat << 'EOF' > _quarto.yml` at the top of the code and `EOF` at the bottom.*
 
-```yaml
+```yaml {filename="_quarto.yml"}
 project:
   type: website
   output-dir: _site
@@ -367,7 +353,7 @@ format:
 
 2. Populate `index.qmd` so your website has a working home page:
 
-```markdown
+```markdown {filename="index.qmd"}
 ---
 title: "Project Overview"
 ---
@@ -385,7 +371,7 @@ To keep the website fast and reproducible, heavy computations and file downloads
 
 Populate `R/fetch_data.R` with a reusable function that checks whether a dataset already exists in `data/` and downloads it from Figshare only if missing:
 
-```r
+```r {filename="R/fetch_data.R"}
 fetch_figshare_file <- function(url, dest_filename) {
   dir.create("data", showWarnings = FALSE, recursive = TRUE)
   dest_path <- file.path("data", dest_filename)
@@ -432,7 +418,7 @@ list(
 
 Quarto only creates the `_freeze/` folder once it renders a `.qmd` file containing at least one executable `{r}` code chunk. Populate `workflows/example-workflow.qmd` so it loads the pre-computed `summary_stats` object from `targets`:
 
-````md
+````markdown {filename="workflows/example-workflow.qmd"}
 ---
 title: "Example Bioinformatic Workflow"
 ---
@@ -455,20 +441,18 @@ Now that `_targets.R` and `workflows/example-workflow.qmd` reference `targets` a
 1. **In your R Console:** Snapshot your newly referenced packages into `renv.lock`, then run the `targets` pipeline:
 
 ```r
-# in R
 renv::snapshot()
 ```
+
 *(Type `Y` if prompted by `renv::snapshot()`.)*
 
 ```r
-# in R
 targets::tar_make()
 ```
 
 2. **In your Terminal:** Render the Quarto website locally:
 
 ```bash
-# in CLI
 quarto render
 ```
 
@@ -478,7 +462,6 @@ quarto render
    * `_freeze/` exists locally (and **appears** as an untracked folder in `git status`—this is what GitHub Actions will use to build the site!).
 
 ```bash
-# in CLI
 git status
 ```
 
@@ -511,13 +494,17 @@ To support both the live website and temporary Pull Request (PR) previews on Git
 Run these commands in your terminal to create an empty `gh-pages` branch on GitHub and return to `main`:
 
 ```bash
-# in CLI
 git checkout --orphan gh-pages
 git reset --hard
 git commit --allow-empty -m "Initialize gh-pages branch"
 git push origin gh-pages
 git checkout main
 ```
+
+{{< alert >}}
+Whenever you copy and paste multiple commands into the terminal, ***make sure the last command runs***  by hitting `return` again or checking that the terminal prompt is empty, like there are no commands after the prompt`$`.
+{{< /alert >}}
+
 You should see some messages like this:
 
 ```text
@@ -556,7 +543,6 @@ This workflow builds and publishes the live website whenever a Pull Request is m
 Run this command in your terminal to populate `.github/workflows/deploy.yml`:
 
 ```bash
-# in CLI
 cat << 'EOF' > .github/workflows/deploy.yml
 name: Deploy Production Site
 
@@ -597,7 +583,6 @@ This workflow builds a temporary live preview at `https://<user-or-org>.github.i
 Run this command in your terminal to populate `.github/workflows/pr-preview.yml`:
 
 ```bash
-# in CLI
 cat << 'EOF' > .github/workflows/pr-preview.yml
 name: Deploy PR Preview
 
@@ -646,10 +631,10 @@ EOF
 Stage, commit, and push all of your setup files (including `_freeze/` and `renv.lock`) to `main`:
 
 ```bash
-# in CLI
 git add .
 git commit -m "Initialize Quarto website, renv, targets, and GitHub Actions"
 git push origin main
+
 ```
 
 ```text
@@ -663,6 +648,7 @@ remote: Resolving deltas: 100% (1/1), done.
 To https://github.com/jarrodscott/sandbox.git
    64b1be5..2444ec5  main -> main
 ```
+
 2. Verify Your First Live Deployment
 
    1. Go to your repository on GitHub and click the **Actions** tab.
@@ -692,10 +678,10 @@ Go to **Settings > Collaborators** (or **Collaborators and teams** for an organi
 In your terminal (making sure you are in your project root):
 
 ```bash
-# in CLI
 git checkout main
 git pull origin main
 git checkout -b test/pr-preview
+
 ```
 
 ```text
@@ -712,7 +698,6 @@ Switched to a new branch 'test/pr-preview'
 2. Make a Small Edit & Render Locally
 
 ```bash
-# in CLI
 echo -e "\n## PR Preview Test\n\nThis section was added via a test Pull Request." >> workflows/example-workflow.qmd
 quarto render workflows/example-workflow.qmd
 ```
@@ -723,6 +708,7 @@ quarto render workflows/example-workflow.qmd
 git add .
 git commit -m "Test PR preview workflow"
 git push -u origin test/pr-preview
+
 ```
 
 4. Open the Pull Request & Inspect the Preview
@@ -740,19 +726,20 @@ git push -u origin test/pr-preview
       - **Deploy PR Preview** automatically removes the temporary `pr-preview/pr-1/` folder from gh-pages.
 
 ```bash
-# in CLI
 git checkout main
 git pull origin main
 git branch -d test/pr-preview
+
 ```
 
 6. Clean up locally:
 
 ```bash
-# in CLI
 git checkout main
 git pull origin main
 git branch -d test/pr-preview
+
+
 ```
 
 
